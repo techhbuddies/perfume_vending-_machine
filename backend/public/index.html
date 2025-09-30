@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Freshify Perfume Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    html, body{height:100%;}
+
+    body {
+      background-image: url('images/perfume_bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+    }
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    font-size: 0.9rem;
+    position: fixed;       /* <-- changed line */
+    bottom: 0;             /* <-- changed line */
+    width: 100%;           /* <-- changed line */
+    left: 0;               /* <-- optional for alignment */
+    z-index: 100;          /* <-- optional to stay above content */
+}
+
+    /* Navbar */
+    nav { 
+      background:#8b5cf6; 
+      padding:15px 40px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      position: fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    nav .logo { 
+      font-size: 1.8rem; 
+      font-weight: bold; 
+      color:#ff6f61; 
+      cursor:pointer; 
+    }
+   nav .nav-links {
+      display:flex;
+      gap:25px;
+    }
+    nav .nav-links a { 
+      text-decoration:none; 
+      color:#fff; 
+      font-weight:500; 
+      transition:0.3s; 
+    }
+    nav .nav-links a:hover { color:#fcd34d; }
+
+    /* Main Section */
+    .main-section {
+      max-width: 1000px;
+      margin: 120px auto 50px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .service-card {
+      background: rgba(0,0,0,0.7);
+      border-radius: 20px;
+      padding: 40px 20px 30px 20px;
+      text-align: center;
+      transition: transform 0.5s ease, box-shadow 0.5s ease, opacity 0.8s ease, translateY 0.8s ease;
+      opacity: 0;
+      transform: translateY(50px);
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 45%;
+      max-width: 45%;
+      min-width: 280px;
+    }
+    .service-card.active { opacity:1; transform:translateY(0); }
+    .service-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+    }
+
+    .floating-window span{
+      font-size:24px;
+      font-weight:bold;
+      color:#fff;
+      text-shadow:1px 1px 5px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo" onclick="window.location.href='index.html'">Freshify</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="project_info.html">Project Information</a>
+      <a href="contacts.php">Contacts</a>
+      <a href="reviews.html">Reviews</a>
+    </div>
+  </nav>
+
+  <div class="main-section">
+    <div class="floating-window" onclick="window.location.href='page2.html'">
+      <span>Freshify</span>
+      <p style="color:white;">Click to select your perfect perfume</p>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Perfume Vending Machine Project
+</footer>
+
+
+</body>
+</html>

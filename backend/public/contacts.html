@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfume Vending Machine - Contact Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      background:#f5f5f5; 
+      font-family:'Montserrat',sans-serif; 
+      margin:0; 
+    }
+   nav {
+    display: flex;
+    justify-content: space-between; /* Logo left, menu right */
+    align-items: center;
+    padding: 20px 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(139, 92, 246, 0.8);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+nav .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color:#ff6f61;
+    cursor:pointer;
+}
+
+nav .nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+nav .nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav .nav-links a:hover {
+    color: #fcd34d;
+}
+   header {
+    background-image: url('images/perfume_bg.png'); /* Static background */
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Makes it static */
+    height: 400px;
+    color: #fff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+header h1 { font-size:3rem; text-shadow:2px 2px 8px rgba(0,0,0,0.5); margin-bottom:10px; }
+header p { font-size:1.2rem; text-shadow:1px 1px 6px rgba(0,0,0,0.5); }
+    .container { 
+      max-width:800px; 
+      margin:50px auto; 
+      padding:20px; 
+      background:rgb(197, 194, 194); 
+      border-radius:10px; 
+      box-shadow:0 4px 10px rgba(0, 0, 0, 0.1); 
+    }
+    form { display:flex; flex-direction:column; gap:15px; }
+    input,textarea { padding:10px; border:1px solid #ccc; border-radius:5px; }
+    button { background:#8b5cf6; color:#fff; padding:12px; border:none; border-radius:5px; cursor:pointer; }
+    button:hover { background:#6d28d9; }
+
+    /* Footer Styling */
+    footer {
+     background: rgba(0,0,0,0.7);/* semi-transparent to match nav */
+      color:#fff;
+      text-align:center;
+      padding:10px 40px;
+      margin-top:130px;
+    }
+    footer h2 {
+      margin-bottom:12px;
+      font-size:1.7rem;
+    }
+    footer p { margin:5px 0; font-size:0.7rem; }
+    footer strong { color:#fcd34d; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo" onclick="window.location.href='index.html'">Freshify</div>
+    <div class="nav-links"> 
+    <a href="index.html">Home</a>
+  
+    </div>
+</nav>
+
+  <header>
+    <h1>Contact Us</h1>
+    <p>Get in touch with the Perfume Vending Machine team</p>
+  </header>
+
+  <div class="container">
+    <h2>Send Us a Message</h2>
+    <form action="contacts.php" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="subject" placeholder="Subject" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" name="submit">Send Message</button>
+    </form>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <h2>Our Contact Details</h2>
+    <p><strong>Email:</strong> info@perfumevending.com</p>
+    <p><strong>Phone:</strong> +91 1234567890</p>
+    <p><strong>Address:</strong> 123 Perfume Street, Pune, India</p>
+    <br>
+    &copy; 2025 Perfume Vending Machine Project
+
+
+  </footer>
+  
+</body>
+</html>

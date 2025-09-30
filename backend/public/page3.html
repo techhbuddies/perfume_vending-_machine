@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfume Details - Freshify</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('images/perfume_bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    nav { 
+  background:#8b5cf6; 
+  padding:15px 40px;
+  display:flex; justify-content: space-between; align-items:center;
+  position: fixed; width:100%; top:0; left:0; z-index:100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .nav-links {
+    display: flex;        /* <-- added */
+    margin-left: auto;    /* <-- pushes links to the right */
+    margin-right: 75px;
+    gap: 25px;            /* spacing between links */
+}
+
+nav .logo { font-size: 1.8rem; font-weight: bold; color:#ff6f61; cursor:pointer; }
+nav a { margin-left: 25px; text-decoration: none; color: #fff; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: #fcd34d; }
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    font-size: 0.9rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    z-index: 100;
+}
+
+    .container {
+      margin-top:100px;
+      display:flex; flex-direction:column;
+      justify-content:center; align-items:center;
+      text-align:center;
+      color:#fff;
+    }
+
+    .perfume-card {
+      background: rgba(255,255,255,0.15);
+      border-radius:20px;
+      backdrop-filter: blur(10px);
+      box-shadow:0 12px 25px rgba(0,0,0,0.4);
+      padding:30px;
+      max-width:400px;
+    }
+
+    .perfume-card img {
+      width:250px; height:250px;
+      object-fit:cover;
+      border-radius:15px;
+      margin-bottom:20px;
+    }
+
+    .price { font-size:22px; font-weight:bold; margin:10px 0; color:#fff; }
+    .tagline { font-size:16px; margin-bottom:20px; }
+
+    .btn {
+      padding:12px 25px;
+      border:none; border-radius:8px;
+      font-size:16px; cursor:pointer;
+      margin:10px;
+      transition:0.3s;
+    }
+    .buy-btn { background:#ff6f61; color:#fff; }
+    .buy-btn:hover { background:#e65b50; }
+    .cancel-btn { background:#6c757d; color:#fff; }
+    .cancel-btn:hover { background:#5a6268; }
+  </style>
+</head>
+<body>
+ 
+    <nav>
+    <div class="logo" onclick="window.location.href='index.html'">Freshify</div>
+    <div class="nav-links"></div>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="project_info.html">Project Information</a>
+      <a href="contacts.php">Contacts</a>
+      <a href="reviews.html">Reviews</a>
+    </nav>
+ 
+
+  <div class="container">
+    <div class="perfume-card">
+      <img id="perfumeImage" src="" alt="Perfume Bottle">
+      <div class="price" id="perfumePrice">₹0</div>
+      <div class="tagline" id="perfumeTagline">Your fragrance, your identity.</div>
+      <button class="btn buy-btn" onclick="buyNow()">Buy Now</button>
+      <button class="btn cancel-btn" onclick="cancel()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const perfume = JSON.parse(localStorage.getItem('selectedPerfume'));
+
+    if(perfume){
+      document.getElementById("perfumeImage").src = perfume.img;
+      document.getElementById("perfumePrice").innerText = "₹" + perfume.price + " per spray";
+      document.getElementById("perfumeTagline").innerText = perfume.tagline;
+    }
+
+    function buyNow(){
+      // pass perfume info to payment.html
+      window.location.href = "payment.html";
+    }
+
+    function cancel(){
+      window.location.href = "page2.html";
+    }
+  </script>
+  <footer>
+    &copy; 2025 Perfume Vending Machine Project
+</footer>
+</body>
+</html>
+
+     

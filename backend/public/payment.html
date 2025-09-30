@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment - Freshify</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+html, body { height:100%; }
+body { background-image: url('images/perfume_bg.png'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
+    nav { 
+  background:#8b5cf6; 
+  padding:15px 40px;
+  display:flex; justify-content: space-between; align-items:center;
+  position: fixed; width:100%; top:0; left:0; z-index:100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .nav-links {
+    display: flex;        /* <-- added */
+    margin-left: auto;    /* <-- pushes links to the right */
+    margin-right: 75px;
+    gap: 25px;            /* spacing between links */
+}
+
+nav .logo { font-size: 1.8rem; font-weight: bold; color:#ff6f61; cursor:pointer; }
+nav a { margin-left: 25px; text-decoration: none; color: #fff; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: #fcd34d; }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    font-size: 0.9rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    z-index: 100;
+}
+.floating-window { width:320px; background: rgba(255,255,255,0.15); border-radius:20px; backdrop-filter: blur(10px); box-shadow:0 12px 25px rgba(0,0,0,0.4); display:flex; flex-direction: column; justify-content: center; align-items: center; padding:20px; position:absolute; top:50%; left:50%; transform: translate(-50%, -50%); z-index:50; text-align:center; color:#fff; transition: opacity 1s ease; opacity: 1;}
+.floating-window.fade-out { opacity: 0; }
+.floating-window img { width:250px; height:250px; border-radius:15px; margin-bottom:15px; }
+.confirm-btn { padding:12px 25px; background:#28a745; border:none; border-radius:8px; color:#fff; font-size:18px; cursor:pointer; margin-top:10px; }
+.confirm-btn:hover { background:#218838; }
+.timer { margin-top:10px; font-size:18px; font-weight:bold; color:#fff; text-shadow:1px 1px 6px rgba(0,0,0,0.6); }
+</style>
+</head>
+<body>
+
+
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">Freshify</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="project_info.html">Project Information</a>
+    <a href="contacts.php">Contacts</a>
+    <a href="reviews.html">Reviews</a>
+  </div>
+</nav>
+
+
+
+<div class="floating-window" id="paymentWindow">
+  <img src="" alt="QR Code" id="qrImage">
+  <p>Scan this QR code to pay</p>
+  <p id="amountDisplay" style="font-size:18px; margin:5px 0; font-weight:bold;"></p>
+  <button class="confirm-btn" onclick="confirmPayment()">Confirm Payment</button>
+  <div class="timer" id="timer">30s</div>
+</div>
+
+<script>
+(async function(){
+  const perfumeStr = localStorage.getItem('selectedPerfume');
+  if(!perfumeStr){
+    alert("No perfume selected. Redirecting to selection page.");
+    window.location.href='page2.html';
+    return;
+  }
+
+  const perfume = JSON.parse(perfumeStr);
+  const qrImage = document.getElementById('qrImage');
+  const amountDiv = document.getElementById('amountDisplay');
+  const timerDiv = document.getElementById('timer');
+
+  // Display amount on page
+  amountDiv.innerText = `Amount: ₹${perfume.price}`;
+  upii = '9834294729@axl';
+  // Generate UPI QR dynamically (example using UPI URL)
+  const upiUrl = `upi://pay?pa=${upii}&pn=Freshify&am=${perfume.price}&cu=INR`;
+  
+  // Use any QR generation API or library; here we use a free online service
+  qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiUrl)}`;
+
+  // Countdown
+  let countdown = 30;
+  const interval = setInterval(()=>{
+    countdown--;
+    timerDiv.innerText = countdown+'s';
+    if(countdown<=0){
+      clearInterval(interval);
+      document.getElementById("paymentWindow").classList.add("fade-out");
+      setTimeout(()=>window.location.href='page2.html', 1000);
+    }
+  },1000);
+
+  window.confirmPayment = function(){
+    clearInterval(interval);
+    alert("Payment Successful! Thank you for your purchase.");
+    localStorage.removeItem('selectedPerfume'); // clear selection
+    window.location.href='index.html';
+  }
+
+})();
+</script>
+<footer>
+    &copy; 2025 Perfume Vending Machine Project
+</footer>
+
+</body>
+</html>

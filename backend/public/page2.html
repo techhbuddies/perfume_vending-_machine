@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Perfume - Freshify</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+html, body { height:100%; }
+body {
+  background-image: url('images/perfume_bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    font-size: 0.9rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    z-index: 100;
+}
+nav { 
+  background:#8b5cf6; 
+  padding:15px 40px;
+  display:flex; justify-content: space-between; align-items:center;
+  position: fixed; width:100%; top:0; left:0; z-index:100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .logo { font-size: 1.8rem; font-weight: bold; color:#ff6f61; cursor:pointer; }
+nav a { margin-left: 25px; text-decoration: none; color: #fff; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: #fcd34d; }
+
+.options {
+  display:flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 30px; padding: 120px 20px 40px;
+}
+.perfume-card {
+  background: rgba(255,255,255,0.85); border-radius:12px; padding:15px; width:180px; text-align:center;
+  cursor:pointer; transition: transform 0.3s, box-shadow 0.3s;
+}
+.perfume-card:hover { transform: scale(1.05); box-shadow: 0 12px 25px rgba(0,0,0,0.4); }
+.perfume-card img { width:120px; height:200px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+.perfume-card h3 { font-size:18px; margin:8px 0 5px; color:#333; }
+.perfume-card p { font-size:14px; color:#555; margin:0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">Freshify</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="project_info.html">Project Information</a>
+    <a href="contacts.php">Contacts</a>
+    <a href="reviews.html">Reviews</a>
+  </div>
+</nav>
+
+<div class="options">
+  <div class="perfume-card" onclick="selectPerfume(1)">
+    <img src="images/perfume1.png" alt="Perfume 1">
+    <h3>FOGG</h3>
+    <p>₹12 per spray</p>
+  </div>
+  <div class="perfume-card" onclick="selectPerfume(2)">
+    <img src="images/perfume2.png" alt="Perfume 2">
+    <h3>CHANNEL</h3>
+    <p>₹18 per spray</p>
+  </div>
+  <div class="perfume-card" onclick="selectPerfume(3)">
+    <img src="images/perfume3.png" alt="Perfume 3">
+    <h3>GODFATHER</h3>
+    <p>₹14 per spray</p>
+  </div>
+  <div class="perfume-card" onclick="selectPerfume(4)">
+    <img src="images/perfume4.png" alt="Perfume 4">
+    <h3>PARK AVENUE</h3>
+    <p>₹10 per spray</p>
+  </div>
+</div>
+
+<script>
+const perfumes = {
+  1:{id:1, name:"FOGG", price:12, img:"images/perfume1.png", tagline:"Smell Fresh All Day"},
+  2:{id:2, name:"CHANNEL", price:18, img:"images/perfume2.png", tagline:"Luxury Fragrance"},
+  3:{id:3, name:"GODFATHER", price:14, img:"images/perfume3.png", tagline:"Classic & Bold"},
+  4:{id:4, name:"PARK AVENUE", price:10, img:"images/perfume4.png", tagline:"Elegant Scent"}
+};
+
+function selectPerfume(num){
+  localStorage.setItem('selectedPerfume', JSON.stringify(perfumes[num]));
+  // Redirect to page3 instead of payment
+  window.location.href='page3.html';
+}
+</script>
+
+<footer>
+    &copy; 2025 Perfume Vending Machine Project
+</footer>
+
+</body>
+</html>

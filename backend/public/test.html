@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test QR Code Generation</title>
+</head>
+<body>
+<h1>Test QR Code Generation</h1>
+
+<label for="perfumeId">Select Perfume ID:</label>
+<select id="perfumeId">
+  <option value="1">Perfume 1</option>
+  <option value="2">Perfume 2</option>
+  <option value="3">Perfume 3</option>
+  <option value="4">Perfume 4</option>
+</select>
+<button onclick="generateQR()">Generate QR</button>
+
+<div id="qrContainer" style="margin-top:20px;">
+  <img id="qrImage" src="" alt="QR Code will appear here" width="250" height="250"/>
+</div>
+
+<script>
+async function generateQR() {
+  const perfumeId = document.getElementById('perfumeId').value;
+  try {
+    const res = await fetch('http://localhost:5000/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ perfumeId })
+    });
+
+    const data = await res.json();
+    if (data.qrCode) {
+      document.getElementById('qrImage').src = data.qrCode;
+    } else {
+      alert('Failed to generate QR code');
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Error connecting to server. Make sure your backend is running.');
+  }
+}
+</script>
+
+</body>
+</html>
